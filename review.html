@@ -99,7 +99,7 @@ nav#nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 #al article h2{margin-bottom:9px}
 @media(max-width:610px){nav#nav button{font-size:clamp(11px,3.2vw,14px);padding:10px 0;min-width:0}#lpick select:nth-child(2){width:100%;order:3}#lpick button{padding:7px}}
 </style>
-<div class="lxbar lxflex"><small>课内外都能查。按回车或点“查找”记 1 次，输入预览不计次。</small><button type="button" id="lxToggle" aria-controls="lxBook" aria-expanded="false">我的生词本</button><button type="button" id="lxRank" aria-controls="lxBook" aria-expanded="false">错词排行</button></div>
+<div class="lxbar lxflex"><small>课内外都能查。按回车或点“查找”记 1 次，输入预览不计次。</small><button type="button" id="lxToggle" aria-controls="lxBook" aria-expanded="false">我的生词本</button><button type="button" id="lxSaved" aria-controls="lxBook">我不会</button><button type="button" id="lxRank" aria-controls="lxBook" aria-expanded="false">错词排行</button></div>
 <div id="lxNotice" class="lxnotice" role="status"></div>
 <section id="lxBook" hidden aria-label="我的生词本">
 <div class="lxflex"><b class="lxtitle" id="lxTitle">我的生词本</b><button type="button" id="lxBegin" class="primary">抽查生词</button><button type="button" id="lxExit">收起 ×</button></div>
@@ -107,7 +107,7 @@ nav#nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 <div id="lxList"><div class="lxmuted" id="lxInfo"></div>
 <div class="lxfilter">
 <input type="search" id="lxFilter" aria-label="搜索生词本" placeholder="筛选查过的词或笔记" autocomplete="off">
-<select id="lxScope" aria-label="复习状态"><option value="all">全部记录</option><option value="weak">待复习</option><option value="repeat">查过 ≥ 2 次</option><option value="done">已掌握</option></select>
+<select id="lxScope" aria-label="复习状态"><option value="all">全部记录</option><option value="weak">待复习</option><option value="picked">我不会</option><option value="repeat">查过 ≥ 2 次</option><option value="done">已掌握</option></select>
 <select id="lxOrder" aria-label="记录排序"><option value="freq">查询从多到少</option><option value="both">查词＋答错次数</option><option value="bad">答错从多到少</option><option value="time">最近查询</option></select>
 </div>
 <div id="lxUndo" role="status"></div>
@@ -130,7 +130,7 @@ nav#nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 #rTest .rinfo{font-size:14px;color:#436170}#rTest progress{height:9px;width:100%;accent-color:#0d836d}#rTest h2{font-size:21px;margin:7px 0;line-height:1.45}#rTest .rq{padding:17px;border:1px solid #d6e4e5;border-radius:12px;background:white;overflow-wrap:anywhere;margin-top:12px}#rTest .ropts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 4px}#rTest .ropts button{display:flex;text-align:left;align-items:baseline;gap:12px;padding:13px;line-height:1.5}#rTest .ropts b{color:#527284}#rTest .ropts .ry{color:#055942;background:#e3f6eb;border-color:#48a38c}#rTest .ropts .rn{color:#8c3c16;background:#ffefe6;border-color:#ce7752}#rTest .rresult{border-top:1px solid #d6e4e5;margin-top:12px;padding-top:12px}#rTest .ren{font:19px/1.55 Georgia,serif;margin:10px 0}#rTest .rlead{font:600 25px/1.42 Georgia,serif}#rTest mark{background:#ffe9ac}#rTest .rpad p{margin:7px 0}#rTest .rright{margin-left:auto}#rTest .rreview{color:#9c410d}#rTest .rlist{font-size:14px;margin-top:15px}#rTest .rlist summary{color:#126753;cursor:pointer}#rTest .rlist span{display:inline-block;margin:4px 6px 4px 0;padding:3px 7px;background:#fff;border-radius:5px}#rTest .rmeta{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center}#rTest details{margin:6px 0}
 @media(max-width:590px){#rStart button{padding:8px;font-size:13px;min-width:134px}#rStart button small{font-size:11px}#rStart i{font-size:15px}#rTest .rtop{padding:9px 13px;font-size:16px}#rTest .rpad{padding:10px}#rTest .rq{padding:12px}#rTest .ropts{grid-template-columns:1fr;gap:7px}#rTest .ropts button{padding:9px 10px;font-size:15px}#rTest .rfilters select{min-width:98px;padding:6px 3px;font-size:13px}#rTest .rtabs button{font-size:13px;padding:7px 3px}#rTest .rinfo{font-size:13px}}
 </style>
-<div id="rStart"><button type="button" data-pool="box"><span>方框词自测<small id="rcBox"></small></span><i>↗</i></button><button type="button" data-pool="all"><span>Text A 旁注自测<small id="rcAll"></small></span><i>↗</i></button></div>
+<div style="margin:10px 0 4px"><a style="font-weight:700;color:#086658" href="./#texta">课文翻译 · Text A 逐句对照 ↗</a></div><div id="rStart"><button type="button" data-pool="box"><span>方框词自测<small id="rcBox"></small></span><i>↗</i></button><button type="button" data-pool="all"><span>Text A 旁注自测<small id="rcAll"></small></span><i>↗</i></button></div>
 <dialog id="rTest" aria-label="考前词汇自测"><div class="rtop"><b>考前自测　/　Units 1 · 2 · 3 · 5</b><button type="button" id="rClose" class="rsmall">收起 ×</button></div><div class="rpad"><div id="rSettings"></div><div id="rBody"></div></div></dialog>
 
 <div id="locResults" hidden>
@@ -252,7 +252,54 @@ button.go:hover,button.go:focus-visible,button.on:hover,#rTest button.rnext:hove
 #rTest .cxCompare .cxRow{padding:9px}
 }
 </style>
-<script>window.ChoiceUI=(()=>{
+<style>nav#nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+.taTabs,.taControls{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.taControls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.taTabs button,.taControls select{padding:8px;min-width:0}
+.taDownload,#locBox a.taDownload{background:#086958;color:white;padding:7px 12px;border-radius:7px;font-size:14px;text-decoration:none}
+#taQuery{margin:10px 0 6px;width:100%;font-size:16px;padding:10px 12px}
+.taArticle h2{font:700 26px/1.25 Georgia,serif;margin:7px 0}
+.taPara{margin-top:20px;scroll-margin-top:15px}
+.taRow{color:#076553;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #c8e4dc;padding:2px 0 6px}
+.taPair{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid #e2eaeb;overflow-wrap:anywhere}
+.taNo{color:#0b6e62;font-weight:700;font-size:15px}.taNo small{display:block;font-size:11px;font-weight:400}
+.taEnglish{font:19px/1.55 Georgia,serif;color:#112f42}
+.taChinese{font-size:16px;line-height:1.8;margin-top:6px;color:#305765}
+.taPair details{margin:6px 0 0}.taPair summary{font-size:14px}
+.taPara button.taBack{background:none;border:none;color:#126a5a;font-size:13px;padding:5px}
+.taArticle mark{background:#fff1b9;color:inherit}
+.svOption{display:flex;align-items:stretch;gap:6px;min-width:0}
+.svOption>button,.choices .svOption>button,#rTest .svOption>button{flex:1;min-width:0;overflow-wrap:anywhere;margin:0;max-width:100%}
+.svOption>button span{min-width:0}
+.svPick,#rTest .svPick,#quiz .svPick{align-self:center;position:relative;cursor:pointer;display:inline-flex;flex:none;user-select:none;margin:0;padding:0}
+.svPick input,#rTest .svPick input,#quiz .svPick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}
+.svPick span,#rTest .svPick span,#quiz .svPick span{display:inline-flex;align-items:center;justify-content:center;font:600 12.5px/1.3 "Microsoft YaHei",sans-serif;min-height:37px;white-space:nowrap;border:1px solid #e2d0ad;color:#8b4e15;background:#fff8e8;border-radius:8px;width:72px}
+.svPick input:focus-visible ~ span{outline:2px solid #097461}
+.svPick input:not(:checked) ~ span.svOn,.svPick input:checked ~ span.svOff,#rTest .svPick input:not(:checked) ~ span.svOn,#rTest .svPick input:checked ~ span.svOff,#quiz .svPick input:not(:checked) ~ span.svOn,#quiz .svPick input:checked ~ span.svOff{display:none}
+.svPick input:checked ~ span.svOn,#rTest .svPick input:checked ~ span.svOn,#quiz .svPick input:checked ~ span.svOn{color:#086652;border-color:#92c5b2;background:#e7f7ee}
+.cxRow .svPick,#rTest .cxRow .svPick,#quiz .cxRow .svPick{margin-top:7px}
+#locBox #lxSaved{background:#fff7df;color:#864613;border:1px solid #e5c598;padding:6px 10px;font-weight:bold;white-space:nowrap}
+#rTest .ropts,.choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:780px){
+nav#nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}nav#nav button{font-size:14px;padding:10px 0}
+nav#nav button:last-child{grid-column:span 2}
+#rTest .ropts,.choices,#quiz .choices{grid-template-columns:1fr}
+.taPair{grid-template-columns:37px 1fr;gap:6px}.taTabs button{font-size:14px;padding:9px 4px}.taEnglish{font-size:18px}
+#locBox .lxbar{gap:5px}
+#locBox .lxbar #lxSaved,#locBox .lxbar #lxRank,#locBox .lxbar #lxToggle{flex:1;padding:7px 4px;font-size:12px}
+#rTest .svOption>button,.choices .svOption>button{padding:10px 9px;font-size:15px;gap:7px}
+}
+</style><script>function svChoice(word,pos,zh,label){
+ const esc=ChoiceUI.safe;
+ return '<label class="svPick"><input type="checkbox" aria-label="选项 '+esc(label)+' 加入不会" data-vpick="'+esc(word)+'" data-vmeaning="'+esc(pos+' '+zh)+'" '+(window.engReview?.picked?.(word)?'checked':'')+'><span class="svOff">＋ 不会</span><span class="svOn">✓ 已加入</span></label>'
+}
+function svTerm(t,i){return svChoice(t.word.replaceAll('*',''),t.pos||t.en.match(/^\w+\./)?.[0]||'',t.zh,'ABCD'[i])}
+function svQuiz(q,w,i){
+ const [pos,zh]=q.notes[q.op.indexOf(w)];
+ return svChoice(w,pos,zh,'ABCD'[i])
+}
+
+window.ChoiceUI=(()=>{
   const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const badges=(ok,me)=>(ok?'<span class="cxTag">✓ 正解</span>':'')+(me?'<span class="cxTag cxMine">你的选择</span>':'');
   function row(i,word,pos,zh,tip,ok,me,more=''){
@@ -265,7 +312,7 @@ button.go:hover,button.go:focus-visible,button.on:hover,#rTest button.rnext:hove
       const ctx=window.textLocator.example(t),alt=showForm&&ctx.form.toLowerCase()!==t.word.toLowerCase();
       const eg='<details class="cxExample"><summary>Unit '+t.u+' · 第 '+t.body+' 页 · 看例句</summary><div lang="en">'+ctx.line+'</div></details>';
       const def=(t.en||'').replace(/^(n|a|adj|v|ad|adv|vt|vi|prep)\.\s*/,'').replace(/^—$/,'');
-      return row(i,alt?ctx.form+' · '+t.word:t.word,t.pos,t.zh,def,id===correct,id===choice,eg)
+      return row(i,alt?ctx.form+' · '+t.word:t.word,t.pos,t.zh,def,id===correct,id===choice,eg+svTerm(t,i))
     }).join('')+'</div>'
   }
   return {safe,row,terms}
@@ -333,7 +380,7 @@ function question(){
  pool.sort((a,b)=>(kind(b)===kind(t))-(kind(a)===kind(t)))
  let options=[t];for(let x of pool){if(options.length>=4)break;if(!options.some(a=>opt(a)===opt(x)))options.push(x)}
  options=shuffle(options)
- $('quiz').innerHTML='<div class="panel"><div class="status">第 '+(pos+1)+' / '+quiz.length+' 题　·　已答对 '+(pos-bad.length)+' 题</div><h2>'+prompt+'</h2><div class="choices">'+options.map((a,i)=>'<button>'+String.fromCharCode(i+65)+'　'+opt(a)+'</button>').join('')+'</div><div id="feedback" aria-live="polite"></div><button class="go" id="next" hidden>'+(pos<quiz.length-1?'下一题 →':'查看成绩')+'</button></div>'
+ $('quiz').innerHTML='<div class="panel"><div class="status">第 '+(pos+1)+' / '+quiz.length+' 题　·　已答对 '+(pos-bad.length)+' 题</div><h2>'+prompt+'</h2><div class="choices">'+options.map((a,i)=>'<div class="svOption"><button>'+String.fromCharCode(i+65)+'　'+opt(a)+'</button>'+svTerm(a,i)+'</div>').join('')+'</div><div id="feedback" aria-live="polite"></div><button class="go" id="next" hidden>'+(pos<quiz.length-1?'下一题 →':'查看成绩')+'</button></div>'
  let btn=all('.choices button')
  btn.forEach((b,i)=>b.onclick=()=>{
  if(b.disabled)return;let ok=options[i]===t;window.engReview?.mark(ident(t),ok,"旁注练习");
@@ -347,7 +394,7 @@ function question(){
  $('next').onclick=()=>{pos++;if(pos<quiz.length){question();$('quiz').scrollIntoView({block:'start'});return}
  const redo=bad.slice()
  $('quiz').innerHTML='<div class="panel"><h2>答对 '+(quiz.length-bad.length)+' / '+quiz.length+' 题</h2>'+(!bad.length?'<p>本组全对。可以换一组，或试试 15 选 10。</p>':bad.map(t=>'<p><b>'+t.word+'</b>　'+t.zh+'　'+label(t)+'</p>').join('')+'<button class="go" id="again">只练错题</button>')+'</div>'
- $('quiz').insertAdjacentHTML('beforeend','<div class="panel"><div class="cxHeading">本轮全部解析 <small>点题号查看四个选项与例句</small></div>'+cxQuizHistory.join('')+'</div>');
+ $('quiz').insertAdjacentHTML('beforeend','<div class="panel"><div class="cxHeading">本轮全部解析 <small>点题号查看四个选项与例句</small></div>'+cxQuizHistory.join('')+'</div>');window.engReview?.syncSaved();
  $('quiz').scrollIntoView({block:'start'});
  if(bad.length)$('again').onclick=()=>start(redo)
  }
@@ -629,7 +676,7 @@ function drawChoice(t){
 }
 function render(){
  const list=pool(),done=list.filter(has),errors=list.filter(err),left=list.filter(t=>!has(t)),id=session.ids[session.at],t=byId[id],marked=session.choice!=null;
- let html='<div class="rmeta rinfo" style="margin-top:9px"><b>已测 '+done.length+' / '+list.length+'　未测 '+left.length+'</b><b class="rreview">待复习 '+errors.length+'</b></div><progress value="'+done.length+'" max="'+list.length+'"></progress><div class="rbar"><button class="rsmall" data-practice="fresh">只测未测</button><button class="rsmall" data-practice="wrong" '+(!errors.length?'disabled':'')+'>重练错词</button><button class="rsmall" data-practice="all">随机再测</button><button type="button" class="rsmall" id="rRank">错词排行 ↗</button></div><div class="rq">';
+ let html='<div class="rmeta rinfo" style="margin-top:9px"><b>已测 '+done.length+' / '+list.length+'　未测 '+left.length+'</b><b class="rreview">待复习 '+errors.length+'</b></div><progress value="'+done.length+'" max="'+list.length+'"></progress><div class="rbar"><button class="rsmall" data-practice="fresh">只测未测</button><button class="rsmall" data-practice="wrong" '+(!errors.length?'disabled':'')+'>重练错词</button><button class="rsmall" data-practice="all">随机再测</button><button type="button" class="rsmall" id="rSaved">我不会 ↗</button><button type="button" class="rsmall" id="rRank">错词排行 ↗</button></div><div class="rq">';
  if(t){
  const c=context(t);
  if(!session.opts){session.opts=drawChoice(t);save()}
@@ -637,7 +684,7 @@ function render(){
  html+=state.mode===0?'<p class="rlead">'+t.word+'</p>':state.mode===2?'<div class="ren">'+c.stem+'</div><div class="rinfo">填入原文词形　·　'+t.zh+'</div>':'<h2>'+t.zh+'</h2>';
  html+='<span class="locPos">'+t.pos+'</span> <span class="rinfo">'+(state.mode===3?'先回想英文，再翻面核对。':state.mode===0?'选择中文释义':'选择英文')+'</span>';
  if(state.mode!==3){
-  html+='<div class="ropts">'+session.opts.map((k,i)=>{let v=byId[k];return '<button data-opt="'+k+'" '+(marked?'disabled':'')+' class="'+(marked?(k===id?'ry':session.choice===k?'rn':''):'')+'"><b>'+'ABCD'[i]+'</b><span>'+(state.mode===0?v.zh:state.mode===1?v.word:context(v).form)+'</span></button>'}).join('')+'</div>'
+  html+='<div class="ropts">'+session.opts.map((k,i)=>{let v=byId[k];return '<div class="svOption"><button data-opt="'+k+'" '+(marked?'disabled':'')+' class="'+(marked?(k===id?'ry':session.choice===k?'rn':''):'')+'"><b>'+'ABCD'[i]+'</b><span>'+(state.mode===0?v.zh:state.mode===1?v.word:context(v).form)+'</span></button>'+svTerm(v,i)+'</div>'}).join('')+'</div>'
  }else if(!session.reveal&&!marked)html+='<p><button id="rReveal" class="rnext">揭晓答案</button></p>';
  if(!marked&&!session.reveal&&state.mode!==3)html+='<p><button class="rsmall" data-opt="-">不会，加入错词</button></p>';
  if(marked||session.reveal)html+='<div class="rresult" role="status">'+(marked?'<b class="'+(session.choice===id?'':'rreview')+'">'+(session.choice===id?'答对了':'已记入待复习')+'</b>　':'')+'<b>'+t.word+'</b>　'+F.tag(t.pos)+pronInfo(id)+'<p>'+t.zh+'</p>'+(t.en.includes('—')?'':'<div class="rinfo">'+t.en+'</div>')+'<p class="ren">'+c.line+'</p><p class="rinfo">U'+t.u+' · 课本第 '+t.body+' 页 · '+(c.para?'第 '+c.para+' 段':'标题')+'　</p>'+(byId[session.choice]&&session.choice!==id?'<div class="rinfo">你选的是 '+byId[session.choice].word+'　'+byId[session.choice].zh+'</div>':'')+(marked&&state.mode!==3?ChoiceUI.terms(session.opts,id,session.choice,state.mode===2):'')+'<div class="rbar" style="margin:12px 0 0">'+(marked?'<button class="rnext" id="rNext">'+(session.at+1===session.ids.length?'看成绩':'下一题 →')+'</button>':'<button data-opt="-">没记住</button><button class="rnext" data-opt="'+id+'">记住了</button>')+'</div></div>';
@@ -650,24 +697,25 @@ function render(){
 }
 function grade(k){
  const id=session.ids[session.at];if(!id||session.choice!=null)return;
- session.choice=k;state.record[id]=k===id;window.engReview?.mark(id,k===id,byId[id].box?'方框自测':'旁注自测');if(k===id)session.ok++;
+ session.choice=k;state.record[id]=k===id;
+ if(k==='-'){const t=byId[id];window.engReview?.pinWord(t.word,t.pos+' '+t.zh,true)}window.engReview?.mark(id,k===id,byId[id].box?'方框自测':'旁注自测');if(k===id)session.ok++;
  save();render()
 }
 function next(){
  if(session.choice==null)return;session.at++;delete session.choice;delete session.opts;delete session.reveal;save();render()
 }
 $('rStart').onclick=e=>{let b=e.target.closest('[data-pool]');if(!b)return;switchTo(b.dataset.pool);d.showModal();d.scrollTop=0}
-d.addEventListener('change',e=>{let i=e.target.id;if(i==='rUnit'){state.u=+e.target.value;switchTo(bank);save();return}
+d.addEventListener('change',e=>{if(e.target.matches('[data-vpick]'))return;let i=e.target.id;if(i==='rUnit'){state.u=+e.target.value;switchTo(bank);save();return}
  if(i==='rStyle'){state.mode=+e.target.value;state.sessions={}}
  if(i==='rSize'){state.num=+e.target.value;state.sessions={}}
  begin('fresh')
 })
 d.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return;
- if(b.id==='rRank')window.engReview.rank();else if(b.id==='rClose')d.close();else if(b.dataset.b)switchTo(b.dataset.b);else if(b.dataset.practice)begin(b.dataset.practice);else if(b.id==='rNext')next();else if(b.id==='rReveal'){session.reveal=true;render()}else if(b.dataset.opt)grade(b.dataset.opt)
+ if(b.id==='rSaved')window.engReview.openSaved();else if(b.id==='rRank')window.engReview.rank();else if(b.id==='rClose')d.close();else if(b.dataset.b)switchTo(b.dataset.b);else if(b.dataset.practice)begin(b.dataset.practice);else if(b.id==='rNext')next();else if(b.id==='rReveal'){session.reveal=true;render()}else if(b.dataset.opt)grade(b.dataset.opt)
 })
 document.addEventListener('keydown',e=>{
- if(!d.open)return;e.stopPropagation();if(e.target.tagName==='SELECT'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(!d.open)return;e.stopPropagation();if(e.target.matches('[data-vpick]')||e.target.tagName==='SELECT'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
  let k='abcd'.indexOf(e.key.toLowerCase());
  if(k>=0&&state.mode!==3&&session.opts){e.preventDefault();grade(session.opts[k])}
  if(e.key==='Enter'&&session.choice!=null&&!e.target.closest('summary,button')){e.preventDefault();next()}
@@ -746,6 +794,38 @@ function get(k){
  if(!map.has(k))map.set(k,{n:0,bad:0,last:0,when:0,done:false,note:'',desc:'',sources:[]});
  return map.get(k)
 }
+function syncSaved(){
+ const manual=[...map.values()].filter(r=>r.picked).length;
+ $('lxSaved').textContent='我不会 · '+manual;
+ document.querySelectorAll('input[data-vpick]').forEach(el=>{el.checked=!!map.get(norm(el.dataset.vpick))?.picked})
+}
+function pinWord(word,desc,on){
+ const k=norm(word);if(!k)return;
+ const r=get(k);
+ if(on){
+   r.picked=true;r.done=false;r.pickTime=Date.now();
+   if(!r.desc)r.desc=desc;
+ }else{
+   delete r.picked;delete r.pickTime;
+   if(!r.bad&&!r.n&&!r.note&&!r.sources.length)map.delete(k)
+ }
+ save();if(!B.hidden&&!quiz)list(true)
+}
+document.addEventListener('change',e=>{
+ const box=e.target.closest('input[data-vpick]');if(!box)return;
+ pinWord(box.dataset.vpick,box.dataset.vmeaning,box.checked)
+},true);
+function openSaved(){
+ if($('rTest').open)$('rTest').close();
+ if(!B.hidden&&!rank&&$('lxScope').value==='picked'&&!quiz){hide();return}
+ openBook(false,true);
+ $('lxScope').value='picked';$('lxTitle').textContent='我不会';
+ $('lxInfo').textContent='这里可以单独抽查你勾选的词。手动添加不记答错，标为掌握后会移出这份清单。';
+ $('lxBegin').textContent='抽查这些词';list();
+ $('locBox').scrollIntoView({block:'start'})
+}
+$('lxSaved').onclick=openSaved;
+
 function mark(v,ok,where='自测',old=false){
  let t=typeof v==='string'?T.get(v):v;
  if(!t&&typeof v==='string')t=catalog.get(norm(v))?.[0]||{word:v};
@@ -758,7 +838,8 @@ function mark(v,ok,where='自测',old=false){
   if(!row.sources.includes(where))row.sources.push(where)
  }
  if(t.zh)row.desc=course(t);
- row.done=!!ok;
+ if(ok&&where==='生词复习')delete row.picked;
+ row.done=!!ok&&!row.picked;
  if(!old){save();if(!B.hidden&&!quiz)list();if(k===norm($('locInput').value))counts(k)}
 }
 if(!read()){
@@ -771,7 +852,7 @@ if(!read()){
 }
 window.addEventListener('storage',e=>{if(e.key===S){if(!e.newValue)map=new Map();else read();buttons();if(!B.hidden&&!quiz)list()}});
 function buttons(){
- let a=[...map.values()];$('lxToggle').textContent='生词本 · '+a.length;
+ syncSaved();let a=[...map.values()];$('lxToggle').textContent='生词本 · '+a.length;
  $('lxRank').textContent='错词排行 · '+a.filter(r=>r.bad).length;
  $('lxStats').textContent='查过 '+a.filter(r=>r.n).length+' 个词，共 '+a.reduce((s,r)=>s+r.n,0)+' 次　·　错过 '+a.filter(r=>r.bad).length+' 个词　·　待复习 '+a.filter(r=>!r.done).length+' 个';
  $('lxExport').disabled=!a.length
@@ -826,7 +907,7 @@ function hide(){
  for(let i of ['lxToggle','lxRank'])$(i).setAttribute('aria-expanded','false')
 }
 function openBook(mode,force=false){
- if(!force&&!B.hidden&&rank===mode){hide();return}
+ if(!force&&!B.hidden&&rank===mode&&$('lxScope').value!=='picked'){hide();return}
  $('locResults').hidden=true;B.hidden=false;rank=mode;quiz=null;
  $('lxToggle').setAttribute('aria-expanded',String(!mode));$('lxRank').setAttribute('aria-expanded',String(mode));
  $('lxFilter').value='';$('lxScope').value='all';$('lxOrder').value=mode?'bad':'freq';
@@ -837,20 +918,27 @@ function openBook(mode,force=false){
 }
 function selected(){
  const v=$('lxScope').value,q=norm($('lxFilter').value),sort=rank?'bad':$('lxOrder').value;
- return [...map].filter(([k,r])=>(!rank||r.bad)&&(v==='all'||(v==='done'&&r.done)||(v==='weak'&&!r.done)||(v==='repeat'&&r.n>=2))&&(!q||(k+' '+r.note+' '+r.desc).toLowerCase().includes(q))).sort(([,a],[,b])=>sort==='bad'?b.bad-a.bad||b.when-a.when||b.n-a.n:sort==='both'?b.n+b.bad-a.n-a.bad||b.bad-a.bad||b.last-a.last:sort==='time'?b.last-a.last||b.when-a.when:b.n-a.n||b.bad-a.bad||b.last-a.last)
+ return [...map].filter(([k,r])=>(!rank||r.bad)&&(v==='all'||(v==='picked'&&r.picked)||(v==='done'&&r.done)||(v==='weak'&&!r.done)||(v==='repeat'&&r.n>=2))&&(!q||(k+' '+r.note+' '+r.desc).toLowerCase().includes(q))).sort(([,a],[,b])=>v==='picked'?(b.pickTime||0)-(a.pickTime||0):sort==='bad'?b.bad-a.bad||b.when-a.when||b.n-a.n:sort==='both'?b.n+b.bad-a.n-a.bad||b.bad-a.bad||b.last-a.last:sort==='time'?b.last-a.last||b.when-a.when:b.n-a.n||b.bad-a.bad||b.last-a.last)
 }
 function short(k,r){return r.note||r.desc||(catalog.has(k)?course(catalog.get(k)[0]):'点词查看或补充释义')}
 function date(n){let d=new Date(n);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function list(keep=false){
+ if(!rank){
+ const picked=$('lxScope').value==='picked';
+ $('lxTitle').textContent=picked?'我不会':'我的生词本';
+ $('lxBegin').textContent=picked?'抽查这些词':'抽查生词';
+ $('lxInfo').textContent=picked?'选项里的词可单独抽查。手动加入不记错，标为掌握或抽查时选「记住了」即可移出。':'点词回看释义和教材页码。';
+ }
+ 
  quiz=null;G.hidden=true;$('lxList').hidden=false;
  const box=$('lxItems'),pos=box.scrollTop,items=selected();
  $('lxBegin').disabled=!items.length;
  const prefix=rank?'暂无错词。自测答错或点“不会”后，这里会自动排名。':'输入生词后按回车，或做一轮自测。查过的词和错词都会出现在这里。';
  box.innerHTML=items.length?items.map(([k,r],i)=>{
   const courseRef=[...new Set((catalog.get(k)||[]).map(src))].join('、');
-  const info=[courseRef,r.sources.join(' / '),r.when?'上次答错 '+date(r.when):'',r.last?'上次查询 '+date(r.last):''].filter(Boolean).join('　');
+  const info=[r.picked?'我不会':'',courseRef,r.sources.join(' / '),r.when?'上次答错 '+date(r.when):'',r.last?'上次查询 '+date(r.last):''].filter(Boolean).join('　');
   return '<div class="lxrow" data-id="'+escape(k)+'"><div><div class="lxflex"><span class="lxidx">'+(i+1)+'</span><button class="lxname" data-act="open">'+escape(k)+'</button>'+stat(r)+'<small>'+(r.done?'已掌握':'待复习')+'</small></div><div class="lxshort">'+escape(short(k,r))+'</div><div class="lxmuted">'+escape(info)+'</div></div><div class="lxflex"><button data-act="done">'+(r.done?'再练':'标为掌握')+'</button><button class="lxflat" data-act="del" aria-label="移除 '+escape(k)+'">移除</button></div></div>'
- }).join(''):'<div class="lxblank">'+($('lxFilter').value||$('lxScope').value!=='all'?'该条件下没有记录。':prefix)+'</div>';
+ }).join(''):'<div class="lxblank">'+($('lxScope').value==='picked'&&!$('lxFilter').value?'点词汇选项旁的「＋ 不会」，在这里单独复习。':$('lxFilter').value||$('lxScope').value!=='all'?'该条件下没有记录。':prefix)+'</div>';
  box.scrollTop=keep?pos:0;
  $('lxUndo').innerHTML=undo?'已从生词本和排行移除 '+escape(undo[0])+'　<button id="lxRestore">撤销</button>':''
 }
@@ -859,7 +947,7 @@ $('lxItems').onclick=e=>{
  const key=btn.closest('[data-id]').dataset.id,row=map.get(key);
  if(!row)return;
  if(btn.dataset.act==='open'){hide();F.locate(key,$('lxToggle'),false);return}
- if(btn.dataset.act==='done')row.done=!row.done;
+ if(btn.dataset.act==='done'){row.done=!row.done;if(row.done)delete row.picked}
  if(btn.dataset.act==='del'){undo=[key,row];map.delete(key)}
  save();list(true)
 };
@@ -896,7 +984,7 @@ G.onclick=e=>{
  const k=quiz.keys[quiz.i++];if(turn==='bad')quiz.bad.push(k);
  mark({word:k},turn==='good','生词复习');draw()
 };
-window.engReview={show,mark,hide,rank:()=>{if($('rTest').open)$('rTest').close();openBook(true,true);$('locBox').scrollIntoView({block:'start'})}};
+window.engReview={show,mark,hide,syncSaved,pinWord,openSaved,picked:w=>!!map.get(norm(w))?.picked,rank:()=>{if($('rTest').open)$('rTest').close();openBook(true,true);$('locBox').scrollIntoView({block:'start'})}};
 buttons();
 })();
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script></html>
